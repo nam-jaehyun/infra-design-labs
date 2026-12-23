@@ -1,0 +1,20 @@
+# /etc/nginx/sites-available/backend-proxy (cache-1)
+# 3단계: nocache Query로 Cache를 우회한다 (9.8절 "특정 요청의 Cache 우회")
+server {
+  listen 80;
+  location /api/ {
+    proxy_pass http://10.0.1.11:5000/api/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
+  location /api/products {
+    proxy_pass http://10.0.1.11:5000/api/products;
+    proxy_set_header Host $host;
+    proxy_cache api_cache;
+    proxy_cache_valid 200 10m;
+    proxy_cache_methods GET HEAD;
+    add_header X-Cache-Status $upstream_cache_status;
+    proxy_cache_bypass $arg_nocache;
+    proxy_no_cache     $arg_nocache;
+  }
+}

@@ -1,0 +1,27 @@
+# roles/cache/tasks/main.yml
+- name: Install Redis
+  apt:
+    name: redis-server
+    state: present
+    update_cache: yes
+
+- name: Bind to private address
+  lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: '^bind '
+    line: "bind 127.0.0.1 {{ ansible_host }}"
+  notify: Restart Redis
+
+- name: Require password
+  lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: '^#?\s*requirepass '
+    line: "requirepass {{ redis_password }}"
+  no_log: true
+  notify: Restart Redis
+
+- name: Start Redis
+  service:
+    name: redis-server
+    state: started
+    enabled: yes

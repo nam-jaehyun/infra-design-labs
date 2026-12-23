@@ -1,0 +1,10 @@
+# /etc/nginx/sites-available/backend-proxy (cache-1)
+# 1단계: Reverse Proxy만 둔다 (9.8절 "cache-1에 Reverse Proxy 두기")
+server {
+  listen 80;
+  location /api/ {
+    proxy_pass http://10.0.1.11:5000/api/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
+}

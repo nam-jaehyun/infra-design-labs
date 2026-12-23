@@ -1,0 +1,16 @@
+# /etc/haproxy/haproxy.cfg (끝에 추가)
+frontend web_frontend
+    bind *:80
+    default_backend web_servers
+
+backend web_servers
+    balance roundrobin
+    option httpchk GET /
+    server web-1 10.0.1.11:80 check
+    server web-2 10.0.1.12:80 check
+
+frontend stats
+    bind *:8080
+    stats enable
+    stats uri /stats
+    stats refresh 5s

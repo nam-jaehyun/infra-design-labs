@@ -1,0 +1,21 @@
+# Private credentials and generated infrastructure state
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+*.tfvars.json
+*.tfplan
+crash.log
+crash.*.log
+vault.yml
+vault.yaml
+.vault_pass*
+kubeconfig
+kubeconfig.*
+.kube/
+.env
+app.env
+!.env.example
+!*.example

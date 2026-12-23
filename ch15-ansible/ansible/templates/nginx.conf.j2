@@ -1,0 +1,10 @@
+{# templates/nginx.conf.j2 #}
+server {
+    listen {{ http_port }};
+    server_name {{ inventory_hostname }};
+    root {{ doc_root }};
+    index index.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

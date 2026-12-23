@@ -1,0 +1,12 @@
+# /etc/nginx/nginx.conf (lb-1, http Block 밖에 추가)
+stream {
+  upstream backend {
+    random;
+    server 10.0.1.11:80;
+    server 10.0.1.12:80;
+  }
+  server {
+    listen 8080;
+    proxy_pass backend;
+  }
+}

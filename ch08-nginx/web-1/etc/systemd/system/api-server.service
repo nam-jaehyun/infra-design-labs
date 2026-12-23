@@ -1,0 +1,14 @@
+# /etc/systemd/system/api-server.service (web-1)
+[Unit]
+Description=Flask API Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/api-server
+ExecStart=/usr/bin/python3 app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

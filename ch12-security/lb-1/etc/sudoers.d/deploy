@@ -1,0 +1,2 @@
+# /etc/sudoers.d/deploy (lb-1)
+deploy ALL=(root) NOPASSWD: /usr/bin/systemctl reload nginx

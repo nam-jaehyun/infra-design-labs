@@ -1,0 +1,16 @@
+# site.yml (15.7절)
+---
+- name: Configure DB
+  hosts: dbservers
+  become: yes
+  roles: [database]
+
+- name: Configure cache
+  hosts: cacheservers
+  become: yes
+  roles: [cache]
+
+- name: Configure web
+  hosts: webservers
+  become: yes
+  roles: [webserver]

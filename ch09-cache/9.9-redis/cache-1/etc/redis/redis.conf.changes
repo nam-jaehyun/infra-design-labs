@@ -1,0 +1,5 @@
+# /etc/redis/redis.conf (cache-1, 바꾸는 줄)
+# 기본 파일에서 같은 지시어를 찾아 아래 값으로 바꾼다. <password>는 실제 값으로 바꾼다.
+bind 127.0.0.1 10.0.1.21
+protected-mode yes
+requirepass <password>

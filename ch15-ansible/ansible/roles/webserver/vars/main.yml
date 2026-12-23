@@ -1,0 +1,6 @@
+# roles/webserver/vars/main.yml
+http_port: 80
+doc_root: /var/www/html
+app_dir: /home/ubuntu/backend-app
+app_port: 5000
+cache_ttl: 60          # Redis에 조회 결과를 저장해 두는 시간(초)

@@ -1,0 +1,9 @@
+# group_vars/all/vars.yml (15.7절): 세 Role이 함께 쓰는 값
+# 비밀 값(redis_password, db_password)은 같은 폴더의 vault.yml(Ansible Vault로 암호화)에 둔다.
+db_name: tickets
+db_user: tickets
+db_allowed_hosts: "10.0.1.%"   # 웹 Subnet 10.0.1.0/24에서만 DB 접속 허용
+
+# 접속할 서버 주소는 Inventory에서 읽는다
+db_host: "{{ hostvars[groups['dbservers'][0]]['ansible_host'] }}"
+redis_host: "{{ hostvars[groups['cacheservers'][0]]['ansible_host'] }}"

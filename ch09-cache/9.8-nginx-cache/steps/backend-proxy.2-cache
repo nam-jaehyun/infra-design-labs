@@ -1,0 +1,18 @@
+# /etc/nginx/sites-available/backend-proxy (cache-1)
+# 2단계: 상품 목록 location에 Cache를 켠다 (9.8절 "Proxy에 Cache 켜기")
+server {
+  listen 80;
+  location /api/ {
+    proxy_pass http://10.0.1.11:5000/api/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
+  location /api/products {
+    proxy_pass http://10.0.1.11:5000/api/products;
+    proxy_set_header Host $host;
+    proxy_cache api_cache;
+    proxy_cache_valid 200 10m;
+    proxy_cache_methods GET HEAD;
+    add_header X-Cache-Status $upstream_cache_status;
+  }
+}

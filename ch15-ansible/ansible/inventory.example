@@ -1,0 +1,12 @@
+# inventory.example: terraform-3tier가 inventory.tpl로 만드는 inventory 파일의 예
+# 실제 실습에서는 Terraform이 만든 inventory 파일을 ansible-1로 보내 쓴다 (15.6절).
+[webservers]
+web-1 ansible_host=10.0.1.11
+web-2 ansible_host=10.0.1.12
+[cacheservers]
+cache-1 ansible_host=10.0.1.21
+[dbservers]
+db-1 ansible_host=10.0.2.11
+[all:vars]
+ansible_user=ubuntu
+ansible_python_interpreter=/usr/bin/python3

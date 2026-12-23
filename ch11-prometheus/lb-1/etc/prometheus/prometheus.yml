@@ -1,0 +1,25 @@
+# /etc/prometheus/prometheus.yml (lb-1)
+# 11.7절: Package 기본 설정에서 node 작업의 대상을 세 서버로 바꾸고 rule_files를 더한 전체 파일
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+# Package 기본값 그대로 둔다. 이 실습에서는 Alertmanager를 설치하지 않으므로
+# localhost:9093으로의 전송 실패가 Log에 남을 수 있다.
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['localhost:9093']
+
+rule_files:
+  - "/etc/prometheus/rules/tickets.yml"
+
+scrape_configs:
+  # Package 기본값 그대로: Prometheus 자신
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: node
+    static_configs:
+      - targets: ['10.0.1.10:9100', '10.0.1.11:9100', '10.0.1.12:9100']

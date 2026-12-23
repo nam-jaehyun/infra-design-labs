@@ -1,0 +1,15 @@
+# /etc/systemd/system/backend-app.service (Ansible이 관리)
+[Unit]
+Description=Flask Backend Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory={{ app_dir }}
+EnvironmentFile=/etc/backend-app/app.env
+ExecStart=/usr/bin/python3 app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

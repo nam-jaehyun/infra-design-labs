@@ -1,0 +1,18 @@
+# /etc/nginx/sites-available/backend-proxy (cache-1)
+# 4단계(최종): 유효 시간 1분, Backend 장애 때 만료된 Cache로 응답 (9.8절 "Backend 장애 때 만료된 Cache로 응답하기")
+server {
+  listen 80;
+  location /api/ {
+    proxy_pass http://10.0.1.11:5000/api/;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+  }
+  location /api/products {
+    proxy_pass http://10.0.1.11:5000/api/products;
+    proxy_set_header Host $host;
+    proxy_cache api_cache;
+    proxy_cache_valid 200 1m;
+    proxy_cache_use_stale error timeout http_500 http_502 http_503;
+    add_header X-Cache-Status $upstream_cache_status;
+  }
+}

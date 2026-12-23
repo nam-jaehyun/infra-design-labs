@@ -1,0 +1,70 @@
+# tickets-web.yaml (1/3: ConfigMap)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tickets-web-conf
+data:
+  default.conf: |
+    server {
+        listen 80;
+        default_type text/plain;
+        location /healthz { return 200 "ok\n"; }
+        location / {
+            return 200 "tickets web $hostname nginx/$nginx_version\n";
+        }
+    }
+# tickets-web.yaml (2/3: Deployment)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tickets-web
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: tickets-web
+  template:
+    metadata:
+      labels:
+        app: tickets-web
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.28
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            periodSeconds: 5
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 128Mi
+          volumeMounts:
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+      volumes:
+        - name: conf
+          configMap:
+            name: tickets-web-conf
+# tickets-web.yaml (3/3: Service)
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tickets-web
+spec:
+  type: NodePort
+  selector:
+    app: tickets-web
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080

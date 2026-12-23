@@ -1,0 +1,5 @@
+# roles/cache/handlers/main.yml
+- name: Restart Redis
+  service:
+    name: redis-server
+    state: restarted

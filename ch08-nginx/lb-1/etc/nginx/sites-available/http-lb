@@ -1,0 +1,12 @@
+# /etc/nginx/sites-available/http-lb (lb-1)
+upstream webservers {
+  server 10.0.1.11:80 weight=3;
+  server 10.0.1.12:80 weight=1;
+}
+server {
+  listen 80;
+  location / {
+    proxy_pass http://webservers;
+    proxy_set_header Host $host;
+  }
+}

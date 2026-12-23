@@ -1,0 +1,5 @@
+# terraform.tfvars (15.6절)
+# 이 파일을 terraform.tfvars로 복사하고 자기 컴퓨터의 공인 주소로 바꾼다.
+# 공인 주소 확인: curl -s https://checkip.amazonaws.com
+# terraform.tfvars는 Git에 올리지 않는다.
+my_ip_cidr = "198.51.100.7/32"

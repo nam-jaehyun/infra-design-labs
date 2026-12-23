@@ -1,0 +1,11 @@
+# /etc/prometheus/rules/tickets.yml (lb-1)
+groups:
+  - name: tickets
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.instance }} not scraped for 1m"

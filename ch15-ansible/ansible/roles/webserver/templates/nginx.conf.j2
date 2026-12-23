@@ -1,0 +1,15 @@
+{# roles/webserver/templates/nginx.conf.j2: 15.6절의 설정에 Flask로 넘기는 Reverse Proxy를 더한다 #}
+server {
+    listen {{ http_port }};
+    server_name {{ inventory_hostname }};
+    root {{ doc_root }};
+    index index.html;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location /api/ {
+        proxy_pass http://127.0.0.1:{{ app_port }};
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

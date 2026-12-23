@@ -1,0 +1,66 @@
+# roles/webserver/tasks/main.yml
+- name: Install Nginx and Flask packages
+  apt:
+    name: [nginx, python3-flask, python3-redis, python3-pymysql]
+    state: present
+    update_cache: yes
+
+- name: Deploy Nginx config
+  template:
+    src: nginx.conf.j2
+    dest: /etc/nginx/sites-available/default
+  notify: Restart Nginx
+
+- name: Create app directory
+  file:
+    path: "{{ app_dir }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: "0755"
+
+- name: Deploy Flask app
+  copy:
+    src: app.py
+    dest: "{{ app_dir }}/app.py"
+    owner: ubuntu
+    group: ubuntu
+    mode: "0644"
+  notify: Restart backend-app
+
+- name: Create app config directory
+  file:
+    path: /etc/backend-app
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy app environment (DB, Redis password)
+  template:
+    src: app.env.j2
+    dest: /etc/backend-app/app.env
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  notify: Restart backend-app
+
+- name: Deploy systemd unit
+  template:
+    src: backend-app.service.j2
+    dest: /etc/systemd/system/backend-app.service
+  notify: Restart backend-app
+
+- name: Start backend-app
+  systemd:
+    name: backend-app
+    state: started
+    enabled: yes
+    daemon_reload: yes
+
+- name: Start Nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes

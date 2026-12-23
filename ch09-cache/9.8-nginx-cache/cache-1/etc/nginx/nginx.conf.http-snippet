@@ -1,0 +1,6 @@
+# /etc/nginx/nginx.conf (cache-1, http Block 안에 추가)
+proxy_cache_path /var/cache/nginx/api_cache
+    levels=1:2
+    keys_zone=api_cache:10m
+    max_size=100m
+    inactive=60m;

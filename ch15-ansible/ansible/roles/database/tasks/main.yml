@@ -1,0 +1,49 @@
+# roles/database/tasks/main.yml
+- name: Install MariaDB
+  apt:
+    name: [mariadb-server, python3-pymysql]
+    state: present
+    update_cache: yes
+
+- name: Listen on private address
+  template:
+    src: 60-tickets.cnf.j2
+    dest: /etc/mysql/mariadb.conf.d/60-tickets.cnf
+  notify: Restart MariaDB
+
+- name: Start MariaDB
+  service:
+    name: mariadb
+    state: started
+    enabled: yes
+
+- name: Create database
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+    login_unix_socket: /run/mysqld/mysqld.sock
+  register: tickets_db
+
+- name: Copy sample data
+  copy:
+    src: users.sql
+    dest: /root/users.sql
+    mode: "0600"
+
+- name: Load sample data (only when the database was just created)
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: import
+    target: /root/users.sql
+    login_unix_socket: /run/mysqld/mysqld.sock
+  when: tickets_db.changed
+
+- name: Create app user (web subnet only)
+  community.mysql.mysql_user:
+    name: "{{ db_user }}"
+    host: "{{ db_allowed_hosts }}"
+    password: "{{ db_password }}"
+    priv: "{{ db_name }}.*:SELECT"
+    state: present
+    login_unix_socket: /run/mysqld/mysqld.sock
+  no_log: true

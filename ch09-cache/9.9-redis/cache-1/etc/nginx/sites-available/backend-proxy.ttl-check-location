@@ -1,0 +1,8 @@
+# /etc/nginx/sites-available/backend-proxy (cache-1, 추가하는 location)
+# 9.9절 "확인: 두 Layer의 TTL을 다르게 두기". 9.8절의 backend-proxy server Block 안에 더한다.
+location = /api/products-cached {
+  proxy_pass http://10.0.1.11:5000;
+  proxy_cache api_cache;
+  proxy_cache_valid 200 5s;
+  add_header X-Cache-Status $upstream_cache_status;
+}

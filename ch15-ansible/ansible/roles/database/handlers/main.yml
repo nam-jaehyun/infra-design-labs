@@ -1,0 +1,5 @@
+# roles/database/handlers/main.yml
+- name: Restart MariaDB
+  service:
+    name: mariadb
+    state: restarted

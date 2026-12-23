@@ -1,0 +1,10 @@
+# /etc/nginx/sites-available/priority-test (lb-1)
+server {
+  listen 80;
+  location = /api              { return 200 "1 exact\n"; }
+  location ~ ^/api/[0-9]+$     { return 200 "2 num\n"; }
+  location ~* \.(jpg|png|gif)$ { return 200 "3 img\n"; }
+  location /api/users          { return 200 "4 users\n"; }
+  location /api/               { return 200 "5 api\n"; }
+  location /                   { return 200 "6 root\n"; }
+}

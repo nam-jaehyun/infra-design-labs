@@ -1,0 +1,4 @@
+# /etc/mysql/mariadb.conf.d/60-tickets.cnf (Ansible이 관리)
+# 50-server.cnf의 bind-address = 127.0.0.1보다 나중에 읽혀 그 값을 덮어쓴다.
+[mysqld]
+bind-address = {{ ansible_host }}
